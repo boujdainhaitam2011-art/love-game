@@ -1,0 +1,201 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nour 💗</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff8fb1,#ffc7d9);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    width:90%;
+    max-width:500px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,0.2);
+    z-index:2;
+}
+
+.profile{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+    border:4px solid #ff4081;
+}
+
+h1{
+    color:#ff4081;
+    margin-bottom:15px;
+}
+
+p{
+    margin-bottom:15px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+button{
+    border:none;
+    padding:15px 25px;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+#yes{
+    background:#ff4081;
+    color:white;
+}
+
+#no{
+    background:#dddddd;
+}
+
+#result{
+    margin-top:20px;
+    color:#ff4081;
+    font-size:20px;
+}
+
+.heart{
+    position:absolute;
+    font-size:25px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img src="nour.jpg" class="profile">
+
+<h1>💗 A Special Message 💗</h1>
+
+<p>
+Sometimes, one person changes everything.
+Today, I have only one question for you, Nour.
+</p>
+
+<h2 id="question">
+Will you start a beautiful story with me? 💗
+</h2>
+
+<br>
+
+<div class="buttons">
+    <button id="yes">Yes 💗</button>
+    <button id="no">No 🙂</button>
+</div>
+
+<div id="result"></div>
+
+<audio controls autoplay loop>
+    <source src="music.m4a" type="audio/mp4">
+</audio>
+
+</div>
+
+<script>
+
+const yesButton = document.getElementById("yes");
+const noButton = document.getElementById("no");
+const result = document.getElementById("result");
+const question = document.getElementById("question");
+
+const messages = [
+    "Are you sure? 🙂",
+    "Think one more time. 🤍",
+    "Whatever your answer is, I will respect it. ✨"
+];
+
+let index = 0;
+
+yesButton.onclick = function(){
+
+    result.innerHTML =
+    "💗 Thank you, Nour. I hope this is the beginning of something beautiful. 💗";
+
+}
+
+noButton.onclick = function(){
+
+    if(index < messages.length){
+
+        question.innerHTML = messages[index];
+        index++;
+
+    }else{
+
+        result.innerHTML =
+        "🙂 Thank you for your honesty.";
+
+    }
+
+}
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.animationDuration =
+    (Math.random()*3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+
+        heart.remove();
+
+    },5000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
